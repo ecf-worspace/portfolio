@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gincoder Multi-Service — Sites web, QR codes et visuels pour les entreprises haïtiennes</title>
+<meta name="description" content="Neuf modèles de sites vitrines prêts à l'emploi, QR codes, visuels de communication et développement sur mesure. Limonade, Haïti.">
+<meta property="og:title" content="Gincoder Multi-Service — Sites web et QR codes en Haïti">
+<meta property="og:description" content="Neuf modèles de sites prêts. Livrés en 7 jours. Commande en un clic sur WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/sym.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#008080;
+    --teal-bright:#0fa5a5;
+    --bg:#0A2525;
+    --bg-2:#0d2f2f;
+    --panel:#0f3333;
+    --line:rgba(70,138,153,.28);
+    --accent:#468A99;
+    --ink:#eef7f7;
+    --soft:#a9c8c8;
+    --muted:#7fa3a3;
+    --green:#22e06a;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    line-height:1.65; font-size:16.5px; overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(10,37,37,.86);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:14px;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;text-decoration:none}
+  .brand img{height:34px;width:34px;object-fit:contain;flex:none}
+  .brand span small{display:block;font-family:'Inter';font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  nav.links{margin-left:auto;display:flex;gap:26px;align-items:center}
+  nav.links a{color:var(--soft);text-decoration:none;font-size:15px;font-weight:500;transition:color .15s}
+  nav.links a:hover{color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    text-decoration:none;font-weight:600;border-radius:12px;
+    padding:13px 22px;font-size:15.5px;border:1px solid transparent;
+    transition:transform .13s ease,background .15s,border-color .15s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--teal);color:#fff;box-shadow:0 10px 26px rgba(0,128,128,.35)}
+  .btn-primary:hover{background:var(--teal-bright)}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(70,138,153,.08)}
+  .btn-ghost:hover{border-color:var(--accent);background:rgba(70,138,153,.16)}
+  .btn-sm{padding:10px 16px;font-size:14.5px}
+  @media(max-width:820px){nav.links{display:none}}
+
+  /* HERO */
+  .hero{position:relative;padding:86px 0 74px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(720px 420px at 78% -8%,rgba(0,128,128,.30),transparent 70%),
+      radial-gradient(560px 400px at 8% 108%,rgba(70,138,153,.16),transparent 70%);
+    pointer-events:none;
+  }
+  .hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7ee0d0;border:1px solid rgba(126,224,208,.3);background:rgba(0,128,128,.14);padding:6px 13px;border-radius:999px;margin-bottom:20px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(34,224,106,.18)}
+  h1{font-size:clamp(30px,4.6vw,50px);font-weight:700;margin-bottom:18px}
+  h1 em{font-style:normal;color:var(--green)}
+  .hero p.lede{color:var(--soft);font-size:18px;max-width:48ch;margin-bottom:28px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .stats{display:flex;gap:34px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .stat b{display:block;font-family:'Space Grotesk';font-size:26px;color:#fff}
+  .stat span{font-size:13px;color:var(--muted)}
+  .hero-visual{position:relative}
+  .hero-visual .glow{position:absolute;inset:-40px;background:radial-gradient(circle at 50% 50%,rgba(0,128,128,.35),transparent 65%);filter:blur(10px)}
+  .hero-visual img{position:relative;width:100%;max-width:330px;display:block;margin:0 auto;filter:drop-shadow(0 20px 46px rgba(0,0,0,.45))}
+  @media(max-width:860px){.hero-in{grid-template-columns:1fr;gap:30px}.hero-visual{order:-1}.hero-visual img{max-width:190px}.hero{padding:50px 0 56px}.stats{gap:22px}}
+
+  /* SECTIONS */
+  section{padding:76px 0}
+  .sec-head{max-width:64ch;margin-bottom:38px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  h2{font-size:clamp(24px,3.3vw,34px);margin-bottom:12px}
+  .sec-head p{color:var(--muted);font-size:16.5px}
+
+  /* PROJETS */
+  .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .card{
+    background:linear-gradient(180deg,var(--panel),#0b2a2a);
+    border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+    display:flex;flex-direction:column;
+    transition:transform .18s ease,border-color .18s,box-shadow .18s;
+  }
+  .card:hover{transform:translateY(-5px);border-color:rgba(70,138,153,.6);box-shadow:0 20px 44px rgba(0,0,0,.45)}
+  .shot{display:block;aspect-ratio:16/10;overflow:hidden;background:#082020;position:relative}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .45s cubic-bezier(.2,.7,.3,1);transform-origin:top center}
+  .card:hover .shot img{transform:scale(1.06)}
+  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,37,37,.75))}
+  .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .card h3{font-size:17.5px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .card h3 span{font-family:'Inter';font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap}
+  .card p{font-size:14.5px;color:var(--soft);flex:1}
+  .card .go{margin-top:10px;color:#7ee0d0;font-weight:600;font-size:14.5px;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+  .card .go:hover{color:#fff}
+
+  /* PRICING */
+  .packs{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+  .pack{background:linear-gradient(180deg,var(--panel),#0b2a2a);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;position:relative}
+  .pack.hot{border-color:rgba(34,224,106,.45);box-shadow:0 0 0 1px rgba(34,224,106,.18),0 18px 40px rgba(0,0,0,.35)}
+  .pack .tag{position:absolute;top:-12px;left:24px;background:var(--green);color:#04241a;font-size:11px;font-weight:800;letter-spacing:.07em;padding:5px 11px;border-radius:999px}
+  .pack h3{font-size:18px;margin-bottom:4px}
+  .pack .price{font-family:'Space Grotesk';font-size:30px;font-weight:700;margin:8px 0 2px}
+  .pack .price small{font-size:14px;font-weight:600;color:var(--muted)}
+  .pack .desc{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .pack ul{list-style:none;display:grid;gap:9px;font-size:14.5px;color:var(--soft);margin-bottom:22px}
+  .pack li{position:relative;padding-left:22px}
+  .pack li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+  .pack .btn{margin-top:auto}
+
+  /* FLYER */
+  .flyer-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+  .flyer-img{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .flyer-img img{display:block;width:100%}
+  @media(max-width:820px){.flyer-grid{grid-template-columns:1fr;gap:26px}}
+
+  /* GENERATEUR */
+  .gen{display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:start}
+  .field{margin-bottom:16px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:7px}
+  input[type=text],select{
+    width:100%;background:#082020;border:1px solid var(--line);border-radius:10px;
+    color:var(--ink);padding:12px 14px;font-size:15px;font-family:inherit;
+  }
+  input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(70,138,153,.18)}
+  .canvas-wrap{background:#082020;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;place-items:center}
+  canvas{max-width:100%;height:auto;border-radius:8px;display:block}
+  .hint{font-size:13px;color:var(--muted);margin-top:10px}
+  @media(max-width:820px){.gen{grid-template-columns:1fr}}
+
+  /* CONTACT */
+  .contact{background:linear-gradient(180deg,#0b2a2a,var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:34px}
+  .cc{display:flex;gap:14px;align-items:center;background:rgba(15,51,51,.7);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;transition:border-color .15s,transform .15s}
+  .cc:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .cc .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:rgba(0,128,128,.22);border:1px solid rgba(126,224,208,.22);flex:none}
+  .cc .ic svg{width:21px;height:21px;fill:#7ee0d0}
+  .cc b{display:block;font-size:15px}
+  .cc span{font-size:13.5px;color:var(--muted)}
+
+  footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+  .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot-in img{height:26px}
+  .reveal{opacity:0;transform:translateY(18px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <img src="assets/sym.png" alt="Gincoder">
+      <span>Gincoder<small>Multi-Service</small></span>
+    </a>
+    <nav class="links">
+      <a href="#projets">Projets</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#flyer">Services</a>
+      <a href="#visuels">Visuels</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://wa.me/50944539500?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20un%20site%20web.">Devis WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="pill"><span class="dot"></span> Limonade · Cap-Haïtien · tout Haïti</span>
+        <h1>Votre commerce mérite <em>un vrai site</em>, pas une page Facebook.</h1>
+        <p class="lede">
+          Neuf modèles prêts, adaptés au marché haïtien : rapides, lisibles sur téléphone,
+          avec commande directe sur WhatsApp. Livrés en sept jours, QR code inclus.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projets">Voir les modèles</a>
+          <a class="btn btn-ghost" href="https://wa.me/50944539500?text=Bonjour%2C%20je%20veux%20un%20site%20pour%20mon%20commerce.">Parler sur WhatsApp</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>9</b><span>modèles prêts</span></div>
+          <div class="stat"><b>7 j</b><span>délai de livraison</span></div>
+          <div class="stat"><b>1 clic</b><span>pour commander</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="glow"></div>
+        <img src="assets/lockup.png" alt="Gincoder Multi-Service">
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Portfolio</div>
+        <h2>Neuf modèles, neuf métiers.</h2>
+        <p>Chaque carte est un vrai site, en ligne, cliquable. Si le style vous convient, je remplace les photos, le texte et les couleurs par les vôtres.</p>
+      </div>
+      <div class="grid" id="projects"></div>
+    </div>
+  </section>
+
+  <section id="tarifs" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Tarifs</div>
+        <h2>Trois formules, prix affichés.</h2>
+        <p>Pas de devis à rallonge. Le prix dépend du nombre de pages et des fonctions. Tout est livré avec votre QR code.</p>
+      </div>
+      <div class="packs">
+        <div class="pack">
+          <h3>Essentiel</h3>
+          <div class="price">5 000 <small>HTG</small></div>
+          <p class="desc">Pour exister en ligne, proprement.</p>
+          <ul>
+            <li>1 page complète</li>
+            <li>Adapté au téléphone</li>
+            <li>Bouton WhatsApp + appel</li>
+            <li>QR code personnalisé</li>
+            <li>Livré en 7 jours</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/50944539500?text=Bonjour%2C%20je%20veux%20la%20formule%20Essentiel%20(5000%20HTG).">Commander</a>
+        </div>
+        <div class="pack hot">
+          <span class="tag">LE PLUS DEMANDÉ</span>
+          <h3>Pro</h3>
+          <div class="price">9 000 <small>HTG</small></div>
+          <p class="desc">Pour vendre, pas seulement se présenter.</p>
+          <ul>
+            <li>Jusqu'à 5 pages</li>
+            <li>Galerie photos / menu</li>
+            <li>Formulaire de contact</li>
+            <li>QR code + affiche prête à imprimer</li>
+            <li>2 modifications après livraison</li>
+          </ul>
+          <a class="btn btn-primary" href="https://wa.me/50944539500?text=Bonjour%2C%20je%20veux%20la%20formule%20Pro%20(9000%20HTG).">Commander</a>
+        </div>
+        <div class="pack">
+          <h3>Sur mesure</h3>
+          <div class="price">15 000+ <small>HTG</small></div>
+          <p class="desc">Pour un vrai besoin métier.</p>
+          <ul>
+            <li>Catalogue ou réservation</li>
+            <li>Plusieurs langues</li>
+            <li>Espace d'administration</li>
+            <li>Intégration paiement / livraison</li>
+            <li>Devis détaillé sous 48 h</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/50944539500?text=Bonjour%2C%20j%27ai%20un%20projet%20sur%20mesure.">Demander un devis</a>
+        </div>
+      </div>
+      <p class="hint">Paiement MonCash · NatCash · espèces. Acompte de 50 % à la commande.</p>
+    </div>
+  </section>
+
+  <section id="flyer" style="background:linear-gradient(180deg,var(--bg),#0b2a2a)">
+    <div class="wrap flyer-grid">
+      <div class="flyer-img"><img src="assets/flyer-single.png" alt="Flyer des services Gincoder"></div>
+      <div>
+        <div class="kicker">Services</div>
+        <h2>Tout ce que je fais, sur une page.</h2>
+        <p class="sec-head" style="margin:14px 0 24px">
+          Sites vitrines, QR codes, visuels pour vos réseaux, petites automatisations.
+          Le flyer résume l'offre — emportez-le, imprimez-le, montrez-le autour de vous.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="assets/flyer.pdf" target="_blank" rel="noopener">Télécharger le flyer</a>
+          <a class="btn btn-ghost" href="https://wa.me/50944539500?text=Bonjour%2C%20j%27ai%20vu%20votre%20flyer.">Poser une question</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visuels">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Outil</div>
+        <h2>Générateur de visuels.</h2>
+        <p>Tapez le nom de votre commerce, choisissez un métier : l'outil compose un visuel carré prêt pour Facebook, Instagram ou WhatsApp. Tout se passe dans votre navigateur, rien n'est envoyé.</p>
+      </div>
+      <div class="gen">
+        <div>
+          <div class="field">
+            <label for="bizName">Nom du commerce</label>
+            <input type="text" id="bizName" placeholder="Ex. Chez Mika" maxlength="34">
+          </div>
+          <div class="field">
+            <label for="bizType">Type de commerce</label>
+            <select id="bizType">
+              <option value="Restaurant · Traiteur">Restaurant / Traiteur</option>
+              <option value="Boutique · Prêt-à-porter">Boutique / Prêt-à-porter</option>
+              <option value="Barbier · Salon">Barbier / Salon</option>
+              <option value="Clinique · Cabinet">Clinique / Cabinet</option>
+              <option value="École">École</option>
+              <option value="Centre de formation">Centre de formation</option>
+              <option value="Église">Église</option>
+              <option value="Onglerie · Beauté">Onglerie / Beauté</option>
+              <option value="Service professionnel">Autre service</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bizPhone">Numéro WhatsApp affiché</label>
+            <input type="text" id="bizPhone" value="4453 9500" maxlength="20">
+          </div>
+          <div class="cta-row" style="margin-top:6px">
+            <button class="btn btn-primary" id="genBtn" type="button">Générer</button>
+            <a class="btn btn-ghost" id="dlBtn" href="#" download="visuel-gincoder.png">Télécharger</a>
+          </div>
+          <p class="hint" style="margin-top:14px">Format 1080 × 1080, prêt pour les réseaux. Génération locale, sans compte, sans clé API.</p>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="cv" width="1080" height="1080"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Contact</div>
+        <h2>Un projet ? Une question ?</h2>
+        <p>Je réponds sur WhatsApp, généralement dans la journée.</p>
+      </div>
+      <div class="contact-cards">
+        <a class="cc" href="https://wa.me/50944539500?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20votre%20site.">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.6c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2.1.8 2.5.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1z"/></svg></span>
+          <div><b>WhatsApp</b><span>44 53 95 00</span></div>
+        </a>
+        <a class="cc" href="tel:+50941704583">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
+          <div><b>Appel direct</b><span>41 70 45 83</span></div>
+        </a>
+        <a class="cc" href="https://wa.me/50944539500?text=Bonjour%2C%20je%20veux%20un%20QR%20code%20pour%20mon%20commerce.">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm12-2h2v2h-2v-2zm2 2h2v2h-2v-2zm-2 2h2v2h-2v-2zm2 2h2v2h-2v-2zm-4-4h2v2h-2v-2zm0 4h2v2h-2v-2z"/></svg></span>
+          <div><b>QR code</b><span>Demander un devis</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div style="display:flex;align-items:center;gap:12px">
+      <img src="assets/sym.png" alt="">
+      <span>© 2026 Gincoder Multi-Service · Limonade, Haïti</span>
+    </div>
+    <span>WhatsApp 44 53 95 00</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var projects = [
+    ["restaurant","Restaurant & Traiteur","Menu, galerie de plats et commande WhatsApp.","6 500 HTG"],
+    ["boutique","Boutique & Prêt-à-porter","Catalogue produits avec prix et commande directe.","6 500 HTG"],
+    ["barber","Barbier & Salon","Prestations, tarifs et prise de rendez-vous.","5 500 HTG"],
+    ["clinique","Clinique & Cabinet","Services, horaires, contact rapide et sobre.","6 500 HTG"],
+    ["ecole","École","Présentation, programmes et pré-inscription.","7 000 HTG"],
+    ["formation","Centre de formation","Cursus, sessions et inscription en ligne.","7 000 HTG"],
+    ["eglise","Église","Horaires des cultes, annonces et contacts.","5 000 HTG"],
+    ["onglerie","Onglerie & Beauté","Galerie de réalisations et réservation.","5 500 HTG"],
+    ["particulier","Portfolio personnel","CV en ligne pour indépendants et freelances.","5 000 HTG"]
+  ];
+  var base = "https://ecf-worspace.github.io/vitrines/";
+  var grid = document.getElementById("projects");
+  projects.forEach(function(p){
+    var el = document.createElement("article");
+    el.className = "card";
+    el.innerHTML =
+      '<a class="shot" href="'+base+p[0]+'/" target="_blank" rel="noopener">'+
+        '<img src="'+base+'thumbs/'+p[0]+'.jpg" alt="Modèle '+p[1]+'" loading="lazy">'+
+      '</a>'+
+      '<div class="body"><h3>'+p[1]+'<span>'+p[3]+'</span></h3><p>'+p[2]+'</p>'+
+      '<a class="go" href="'+base+p[0]+'/" target="_blank" rel="noopener">Voir le site en vrai →</a></div>';
+    grid.appendChild(el);
+  });
+
+  // reveal on scroll
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.12});
+    document.querySelectorAll('.card,.pack,.cc,.sec-head').forEach(function(n){ n.classList.add('reveal'); io.observe(n); });
+  }
+
+  // ---- générateur de visuels ----
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var logo = new Image(); logo.src = 'assets/lockup.png';
+
+  function roundRect(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+
+  function wrap(c, text, x, y, maxW, lh){
+    var words = text.split(' '), line = '', lines = [];
+    for(var i=0;i<words.length;i++){
+      var t = line ? line+' '+words[i] : words[i];
+      if(c.measureText(t).width > maxW && line){ lines.push(line); line = words[i]; }
+      else line = t;
+    }
+    if(line) lines.push(line);
+    lines.forEach(function(l,i){ c.fillText(l, x, y + i*lh); });
+    return y + (lines.length-1)*lh;
+  }
+
+  function draw(){
+    var name = (document.getElementById('bizName').value || '').trim() || 'Votre commerce';
+    var type = document.getElementById('bizType').value;
+    var phone = (document.getElementById('bizPhone').value || '').trim();
+
+    var W = 1080, H = 1080;
+    var g = ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,'#0A2525'); g.addColorStop(.55,'#0d3030'); g.addColorStop(1,'#0A2525');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+
+    var glow = ctx.createRadialGradient(W*0.78,110,40,W*0.78,110,620);
+    glow.addColorStop(0,'rgba(0,128,128,.55)'); glow.addColorStop(1,'rgba(0,128,128,0)');
+    ctx.fillStyle = glow; ctx.fillRect(0,0,W,H);
+
+    // cadre
+    ctx.strokeStyle='rgba(70,138,153,.35)'; ctx.lineWidth=3;
+    roundRect(ctx,48,48,W-96,H-96,36); ctx.stroke();
+
+    // logo
+    if(logo.complete && logo.naturalWidth){
+      var lw = 200, lh = lw*(logo.naturalHeight/logo.naturalWidth);
+      ctx.drawImage(logo, W-lw-96, 92, lw, lh);
+    }
+
+    // badge
+    ctx.fillStyle='rgba(34,224,106,.14)';
+    roundRect(ctx,96,132,320,52,26); ctx.fill();
+    ctx.fillStyle='#22e06a'; ctx.font='600 22px Inter, sans-serif';
+    ctx.fillText('SITE WEB · QR CODE', 120, 166);
+
+    // titre : taille adaptée, 2 lignes maximum
+    ctx.fillStyle='#ffffff';
+    var maxW = W-260, size = 92, lines = [];
+    function wrapLines(text, fs){
+      ctx.font = '700 '+fs+'px "Space Grotesk", sans-serif';
+      var words = text.split(' '), line = '', out = [];
+      for(var i=0;i<words.length;i++){
+        var t = line ? line+' '+words[i] : words[i];
+        if(ctx.measureText(t).width > maxW && line){ out.push(line); line = words[i]; }
+        else line = t;
+      }
+      if(line) out.push(line);
+      return out;
+    }
+    while(size > 46){
+      lines = wrapLines(name, size);
+      var widest = 0;
+      lines.forEach(function(l){ widest = Math.max(widest, ctx.measureText(l).width); });
+      if(lines.length <= 2 && widest <= maxW) break;
+      size -= 6;
+    }
+    ctx.font = '700 '+size+'px "Space Grotesk", sans-serif';
+    var y = 330;
+    lines.forEach(function(l,i){ ctx.fillText(l, 96, y + i*(size+10)); });
+    y = y + (lines.length-1)*(size+10);
+
+    // type
+    ctx.fillStyle='#468A99'; ctx.font='500 34px Inter, sans-serif';
+    ctx.fillText(type, 98, y+72);
+
+    // ligne
+    ctx.strokeStyle='rgba(70,138,153,.45)'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(98,y+118); ctx.lineTo(98+380,y+118); ctx.stroke();
+
+    // accroche
+    ctx.fillStyle='#cfe6e6'; ctx.font='400 33px Inter, sans-serif';
+    ctx.fillText('Commandez directement sur WhatsApp', 98, y+176);
+
+    // bloc téléphone
+    ctx.fillStyle='#008080'; roundRect(ctx,96,H-260,470,116,24); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='600 24px Inter, sans-serif'; ctx.fillText('WHATSAPP', 128, H-212);
+    ctx.font='700 52px "Space Grotesk", sans-serif'; ctx.fillText(phone || '—', 128, H-160);
+
+    // signature
+    ctx.fillStyle='#7fa3a3'; ctx.font='500 24px Inter, sans-serif';
+    ctx.fillText('Gincoder Multi-Service', W-96-ctx.measureText('Gincoder Multi-Service').width, H-110);
+
+    document.getElementById('dlBtn').href = cv.toDataURL('image/png');
+  }
+
+  logo.onload = draw;
+  document.getElementById('genBtn').addEventListener('click', draw);
+  ['bizName','bizType','bizPhone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', draw);
+    document.getElementById(id).addEventListener('change', draw);
+  });
+  setTimeout(draw, 400);
+})();
+</script>
+</body>
+</html>
